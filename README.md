@@ -30,21 +30,18 @@
 
 ---
 
-## 🎯 What is NaqshaFlow?
+## 🎯 Engineering Overview
 
-**NaqshaFlow** is a web-based **Computer-Aided Software Engineering (CASE)** tool that empowers software engineering students and teams to design, validate, and generate code from **UML diagrams** using the **4+1 architectural view model**.
+**NaqshaFlow** is a high-performance, web-based **CASE (Computer-Aided Software Engineering)** environment engineered to bridge the gap between abstract architectural design and concrete implementation. Built around the strict **4+1 Architectural View Model**, it provides a rigorous, constraint-driven modeling surface for complex system topologies.
 
-> 💡 Think of it as **Figma meets UML** — a modern, collaborative design surface purpose-built for software architecture.
+Unlike traditional drawing tools, NaqshaFlow treats architectural components as **strongly-typed data structures**. This underlying graph-based data model enables advanced capabilities such as real-time semantic validation, Abstract Syntax Tree (AST) parsing for code generation, and complex state synchronization between a local canvas and a normalized PostgreSQL backend.
 
-### The Workflow
+### 🔧 Core Technical Achievements
 
-```
-📐 Create Project → 🏗️ Choose Architecture Style → 📊 Model with UML
-      ↓                      ↓                           ↓
-  5 Views Auto-Generated   MVC / Layered / SOA...   Elements + Connectors
-      ↓                      ↓                           ↓
-  ✅ Validate Models → 💻 Generate Code (Java/C++) → 📦 Export (PNG/SVG)
-```
+- **Complex State Management:** Orchestrates deep, relational canvas states (nodes, edges, multidimensional attributes) using optimized React paradigms, paired with a custom debounced reconciliation layer ensuring 60fps rendering during 1.5s auto-save intervals.
+- **Algorithmic Validation Engine:** Implements a multi-pass rules engine that traverses the directed graph of UML elements to enforce strict architectural constraints (e.g., verifying `Interface Segregation`, preventing cyclic inheritance, and validating `Include/Extend` invariants).
+- **Code Synthesis Pipeline:** Translates spatial graph relationships into object-oriented class hierarchies, generating production-ready Java and C++ boilerplates complete with visibility modifiers, type bounds, and inheritance structures.
+- **Dual-Storage Architecture:** Features a robust offline-first fallback using browser storage, seamlessly failing over from the primary Supabase/PostgreSQL cloud infrastructure without degrading the user experience.
 
 ---
 
