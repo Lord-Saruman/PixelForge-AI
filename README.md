@@ -1,292 +1,304 @@
-# NaqshaFlow
+<p align="center">
+  <img src="https://img.shields.io/badge/NaqshaFlow-PixelForge--AI-blueviolet?style=for-the-badge&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJ3aGl0ZSI+PHBhdGggZD0iTTMgM2g3djdIM3ptMTEgMGg3djdoLTd6TTMgMTRoN3Y3SDN6bTExIDBoN3Y3aC03eiIvPjwvc3ZnPg==&labelColor=1a1a2e" height="40"/>
+</p>
 
-A web-based CASE (Computer-Aided Software Engineering) application for creating UML diagrams using the 4+1 architectural view model.
+<h1 align="center">
+  🏗️ NaqshaFlow
+</h1>
 
-ODT helps software engineering students and teams move from architecture idea to model, validate UML quality, and generate starter code from class diagrams.
+<p align="center">
+  <strong>AI-Powered CASE Tool for UML Architecture & Design</strong><br/>
+  <em>From architecture idea → to validated model → to generated code</em>
+</p>
 
-## What This Project Is
+<p align="center">
+  <img src="https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=white" />
+  <img src="https://img.shields.io/badge/TypeScript-5.7-3178C6?style=flat-square&logo=typescript&logoColor=white" />
+  <img src="https://img.shields.io/badge/Vite-6-646CFF?style=flat-square&logo=vite&logoColor=white" />
+  <img src="https://img.shields.io/badge/Supabase-Backend-3FCF8E?style=flat-square&logo=supabase&logoColor=white" />
+  <img src="https://img.shields.io/badge/License-MIT-yellow?style=flat-square" />
+  <img src="https://img.shields.io/github/last-commit/Lord-Saruman/PixelForge-AI?style=flat-square&color=ff6b6b" />
+</p>
 
-ODT is a React + TypeScript single-page app with:
-- Secure authentication using Supabase Auth
-- Guest mode with local browser storage
-- Project-based diagram workspaces
-- 4+1 architecture view support per project
-- Architecture templates that pre-seed diagrams
-- UML validation rules with actionable errors/warnings
-- Java and C++ code generation from class diagrams
-- Diagram export to PNG/SVG (plus cloud export for signed-in users)
+<p align="center">
+  <a href="#-quick-start">Quick Start</a> •
+  <a href="#-features">Features</a> •
+  <a href="#-architecture">Architecture</a> •
+  <a href="#-tech-stack">Tech Stack</a> •
+  <a href="#-team">Team</a>
+</p>
 
-The app targets practical architecture/design workflow:
-1. Create a project and choose an architecture style
-2. Automatically get 5 diagrams (Scenario, Logical, Development, Process, Physical)
-3. Model with UML-like elements and relationships
-4. Validate modeling consistency
-5. Export or generate starter code
+---
 
-## Core Concepts
+## 🎯 What is NaqshaFlow?
 
-### 1) 4+1 Views Built Into Every Project
+**NaqshaFlow** is a web-based **Computer-Aided Software Engineering (CASE)** tool that empowers software engineering students and teams to design, validate, and generate code from **UML diagrams** using the **4+1 architectural view model**.
 
-For each project, ODT manages these views:
-- Scenario view
-- Logical view
-- Development view
-- Process view
-- Physical view
+> 💡 Think of it as **Figma meets UML** — a modern, collaborative design surface purpose-built for software architecture.
 
-Each view is represented by a diagram with a default UML type. This keeps architecture work structured instead of dumping everything into one canvas.
+### The Workflow
 
-### 2) Architecture-Aware Templates
-
-When creating a project, users can choose:
-- MVC
-- Layered
-- Client-Server
-- Pipe & Filter
-- SOA / Microservices
-- Component-Based
-- Custom
-
-Template choice affects:
-- Which diagrams are created
-- Which palette tools appear per view
-- Optional seed elements/connectors inserted into each diagram
-
-### 3) Dual Storage Strategy (Cloud + Local)
-
-ODT supports two data modes:
-- Authenticated mode: Supabase database + storage
-- Guest mode: localStorage in the browser
-
-This allows instant try-out without login while still supporting persistent cloud-backed projects for signed-in users.
-
-### 4) Diagram as Structured Data
-
-Canvas content is normalized into:
-- Elements
-- Connectors
-- Attributes (for class boxes)
-- Methods (for class boxes)
-
-This is why validation, code generation, and export features can work reliably.
-
-## Key Features
-
-### Project and Workspace Management
-- Create/delete projects
-- Architecture style tagging
-- Dashboard cards with small preview visualizations
-- Per-project 4+1 diagram set
-
-### Diagram Editing
-- Add UML elements from palette
-- Place/move elements on SVG canvas with snap behavior
-- Draw connectors (association, inheritance, dependency, etc.)
-- Select and edit element/connector properties
-- Keyboard support for delete/escape
-- Zoom and pan canvas
-
-### UML Validation
-Validation engine checks:
-- Generic diagram quality (missing labels, orphan elements, invalid connectors)
-- Class diagram constraints (visibility, attribute/method naming, inheritance rules)
-- Use case constraints (actor/use case connectivity, include/extend validity)
-
-Validation output includes:
-- Severity (error/warning/info)
-- Rule IDs
-- Optional element targeting (Locate action)
-
-### Code Generation
-From class-box elements and relations:
-- Java class stubs
-- C++ class/interface-like stubs
-- Visibility mapping
-- Basic inheritance realization
-- Download or copy generated code
-
-### Export
-- Export canvas as PNG or SVG
-- Authenticated users also upload export files to Supabase Storage
-- Export metadata saved in exports table
-
-## Tech Stack
-
-### Frontend
-- React 19
-- TypeScript 5
-- Vite 6
-- React Router 7
-- UUID
-
-### Backend/Platform
-- Supabase Auth
-- Supabase Postgres
-- Supabase Storage
-- Row Level Security (RLS)
-
-## Runtime Behavior
-
-### Auth Flow
-- App bootstraps AuthProvider and checks Supabase session
-- If no session, can continue in guest mode
-- Protected routes allow either authenticated or guest users
-- Sign out clears auth state and guest flag
-
-### Auto-Save Behavior
-In editor:
-- Changes to elements/connectors trigger delayed save (~1.5s)
-- Manual save button also available
-- Save target depends on mode:
-  - Guest -> localStorage
-  - Auth -> Supabase
-
-### View Switching
-Switching between Scenario/Logical/Development/Process/Physical:
-- Saves current diagram first
-- Loads matching diagram data for selected view
-- Resets transient selection/connect state
-
-## Data Model Overview (Supabase)
-
-Main tables:
-- users
-- projects
-- project_members
-- diagrams
-- elements
-- attributes
-- methods
-- connectors
-- exports
-- validation_logs
-
-Highlights:
-- Strict CHECK constraints for architecture styles, UML/view/relation/element enums
-- RLS policies across domain tables
-- Cascading relationships for cleanup
-- Trigger to auto-create public.users entry on auth.users insert
-- Helper function user_owns_diagram(...) for deep policy checks
-
-Schema file is located at: supabase/schema.sql
-
-## Repository Structure
-
-Top-level:
-- src/: React app
-- supabase/: SQL schema
-- odt_*.html: design/prototype screens (reference artifacts)
-
-Inside src:
-- components/: editor and panel UI components
-- hooks/: auth provider and hook
-- lib/: templates, data layer, validation, code generation
-- pages/: Login, Signup, Dashboard, Editor
-- styles/: design system + page-specific CSS
-- types.ts: domain models and enums
-
-## Important Source Modules
-
-- src/lib/architectureTemplates.ts
-  - Maps architecture style to 4+1 view templates and allowed tools.
-
-- src/lib/templateSeeds.ts
-  - Provides starter elements/connectors per architecture + view.
-
-- src/lib/validationEngine.ts
-  - UML quality checks and rules.
-
-- src/lib/codeGenerator.ts
-  - Java/C++ code generation from class diagrams.
-
-- src/lib/supabaseData.ts
-  - Centralized database and storage operations.
-
-- src/pages/Dashboard.tsx
-  - Project list, create/delete flow, template project initialization.
-
-- src/pages/Editor.tsx
-  - Main editor orchestration, autosave, view switching, panel wiring.
-
-## Environment Variables
-
-Create a .env file in the project root:
-
-```env
-VITE_SUPABASE_URL=your_supabase_project_url
-VITE_SUPABASE_ANON_KEY=your_supabase_anon_key
+```
+📐 Create Project → 🏗️ Choose Architecture Style → 📊 Model with UML
+      ↓                      ↓                           ↓
+  5 Views Auto-Generated   MVC / Layered / SOA...   Elements + Connectors
+      ↓                      ↓                           ↓
+  ✅ Validate Models → 💻 Generate Code (Java/C++) → 📦 Export (PNG/SVG)
 ```
 
-These are required for authentication and cloud persistence.
+---
 
-## Scripts
+## ✨ Features
 
-From package.json:
-- npm run dev -> Start Vite development server
-- npm run build -> Type-check and create production build
-- npm run preview -> Preview production build locally
+### 🖼️ Intelligent Canvas Editor
+- Drag-and-drop UML elements onto an SVG canvas
+- Smart snap-to-grid positioning
+- Draw connectors with typed relationships (association, inheritance, composition, etc.)
+- Zoom, pan, and keyboard shortcuts (Delete, Escape)
+- **Auto-save** with 1.5s debounce — never lose your work
 
-## Prerequisites
+### 🏛️ 4+1 Architectural Views
+Every project automatically scaffolds 5 interconnected views:
 
-- Node.js 18+ (recommended: latest LTS)
-- npm 9+
-- Supabase project (for auth/cloud mode)
+| View | Purpose | Default Diagram |
+|------|---------|----------------|
+| **Scenario** | Use cases & actor interactions | Use Case |
+| **Logical** | System structure & abstractions | Class |
+| **Development** | Module organization | Component / Package |
+| **Process** | Runtime behavior & concurrency | Activity / Sequence |
+| **Physical** | Deployment topology | Deployment |
 
-## How To Set Up Supabase
+### 🧬 Architecture-Aware Templates
+Choose from **7 architecture styles** that customize your entire workspace:
 
-1. Create a Supabase project.
-2. Open SQL Editor in Supabase.
-3. Run the SQL in supabase/schema.sql.
-4. In Supabase Storage, create bucket:
-   - diagram-exports
-5. (Optional but recommended) Configure bucket access policies according to your deployment needs.
-6. Copy Project URL and anon key into .env.
+`MVC` · `Layered` · `Client-Server` · `Pipe & Filter` · `SOA / Microservices` · `Component-Based` · `Custom`
 
-## Clone and Run (Start Here If You Just Want To Launch)
+Each template pre-configures:
+- Which diagrams are created per view
+- Available palette tools per diagram type
+- Optional seed elements and connectors
 
-1. Clone the repository:
+### ✅ UML Validation Engine
+Real-time validation checks with actionable feedback:
+- **Generic rules** — missing labels, orphan elements, invalid connectors
+- **Class diagram rules** — visibility conventions, naming standards, inheritance constraints
+- **Use case rules** — actor/use-case connectivity, include/extend validity
+- Severity levels: `🔴 Error` · `🟡 Warning` · `🔵 Info`
+- Click-to-locate problematic elements
 
-```bash
-git clone <your-repo-url>
-cd CEP-SDA
+### 💻 Code Generation
+Generate production-ready starter code directly from class diagrams:
+- **Java** — class stubs with proper visibility, types, and inheritance
+- **C++** — header/implementation stubs with interface patterns
+- Download or copy to clipboard
+
+### 📦 Export & Cloud Sync
+- Export diagrams as **PNG** or **SVG**
+- Authenticated users get automatic **cloud backup** via Supabase Storage
+- Export metadata tracked in database for audit trail
+
+### 🎫 Integrated Ticketing System
+Built-in issue tracking for team collaboration:
+- Submit bug reports, feature requests, and UI issues
+- Priority levels: `Low` · `Medium` · `High` · `Critical`
+- Threaded replies with staff distinction
+
+### 🔐 Dual-Mode Authentication
+- **Cloud Mode** — Full Supabase Auth with persistent storage, RLS-protected
+- **Guest Mode** — Instant access with localStorage, no signup required
+
+---
+
+## 🏗️ Architecture
+
+```mermaid
+graph TB
+    subgraph Client["🖥️ Frontend — React 19 + TypeScript"]
+        A[App Router] --> B[Dashboard]
+        A --> C[Editor]
+        A --> D[Tickets]
+        C --> E[Canvas — SVG Renderer]
+        C --> F[Shape Palette]
+        C --> G[Properties Panel]
+        C --> H[Validation Panel]
+        C --> I[Code Generation]
+        C --> J[Export Dialog]
+        C --> K[View Tabs — 4+1]
+    end
+
+    subgraph Backend["☁️ Backend — Supabase"]
+        L[(PostgreSQL)]
+        M[Auth]
+        N[Storage]
+        O[Row Level Security]
+    end
+
+    Client -->|Supabase JS SDK| Backend
+
+    style Client fill:#1a1a2e,stroke:#e94560,color:#fff
+    style Backend fill:#0f3460,stroke:#16c79a,color:#fff
 ```
 
-2. Install dependencies:
+### Database Schema
+
+```mermaid
+erDiagram
+    users ||--o{ projects : owns
+    projects ||--o{ diagrams : contains
+    projects ||--o{ project_members : has
+    diagrams ||--o{ elements : holds
+    diagrams ||--o{ connectors : holds
+    elements ||--o{ attributes : has
+    elements ||--o{ methods : has
+    projects ||--o{ exports : generates
+    projects ||--o{ validation_logs : tracks
+    users ||--o{ tickets : submits
+    tickets ||--o{ ticket_replies : has
+```
+
+---
+
+## 🛠️ Tech Stack
+
+| Layer | Technology | Version |
+|-------|-----------|---------|
+| **UI Framework** | React | 19 |
+| **Language** | TypeScript | 5.7 |
+| **Build Tool** | Vite | 6 |
+| **Routing** | React Router | 7 |
+| **Auth & Database** | Supabase | Latest |
+| **Storage** | Supabase Storage | — |
+| **Security** | Row Level Security (RLS) | — |
+| **Styling** | Custom CSS Design System | — |
+| **Font** | Inter (Google Fonts) | — |
+
+---
+
+## 🚀 Quick Start
+
+### Prerequisites
+- **Node.js** 18+ (LTS recommended)
+- **npm** 9+
+- A **Supabase** project (optional — guest mode works without it)
+
+### 1. Clone & Install
 
 ```bash
+git clone https://github.com/Lord-Saruman/PixelForge-AI.git
+cd PixelForge-AI
 npm install
 ```
 
-3. Configure environment variables:
+### 2. Configure Environment
 
-- Create .env in the root
-- Add:
+Create a `.env` file in the project root:
 
 ```env
 VITE_SUPABASE_URL=your_supabase_project_url
 VITE_SUPABASE_ANON_KEY=your_supabase_anon_key
 ```
 
-4. Run development server:
+### 3. Set Up Supabase (for Cloud Mode)
+
+1. Create a new [Supabase project](https://supabase.com)
+2. Open the **SQL Editor**
+3. Run the schema from [`supabase/schema.sql`](supabase/schema.sql)
+4. Create a storage bucket named `diagram-exports`
+5. Copy your **Project URL** and **Anon Key** into `.env`
+
+### 4. Launch
 
 ```bash
 npm run dev
 ```
 
-5. Open browser:
+Open [http://localhost:5173](http://localhost:5173) — you're in! 🎉
 
-- Vite default in this project is port 5173
-- URL: http://localhost:5173
-
-## Build for Production
+### 5. Build for Production
 
 ```bash
 npm run build
 npm run preview
 ```
 
-## Notes
+---
 
-- Guest mode works without Supabase login, but data is browser-local only.
-- For full cloud persistence and export tracking, use authenticated mode.
-- The repository includes UI prototype HTML files (odt_*.html) that document design direction; the React app in src is the production implementation.
+## 📁 Project Structure
+
+```
+PixelForge-AI/
+├── index.html                    # App entry point
+├── package.json                  # Dependencies & scripts
+├── vite.config.ts                # Vite configuration
+├── tsconfig.json                 # TypeScript config
+│
+├── src/
+│   ├── App.tsx                   # Route definitions
+│   ├── main.tsx                  # React DOM mount
+│   ├── types.ts                  # Domain models & enums
+│   │
+│   ├── components/
+│   │   ├── Canvas.tsx            # SVG diagram renderer
+│   │   ├── ShapePalette.tsx      # Element/connector toolbox
+│   │   ├── PropertiesPanel.tsx   # Element inspector
+│   │   ├── ValidationPanel.tsx   # UML validation results
+│   │   ├── CodeGenPanel.tsx      # Java/C++ code output
+│   │   ├── ExportDialog.tsx      # PNG/SVG export
+│   │   ├── ViewTabs.tsx          # 4+1 view switcher
+│   │   └── ProtectedRoute.tsx    # Auth guard
+│   │
+│   ├── lib/
+│   │   ├── architectureTemplates.ts  # 7 architecture presets
+│   │   ├── templateSeeds.ts          # Starter elements per style
+│   │   ├── validationEngine.ts       # UML validation rules
+│   │   ├── codeGenerator.ts          # Java/C++ code gen
+│   │   ├── supabaseClient.ts         # Supabase SDK init
+│   │   ├── supabaseData.ts           # Database operations
+│   │   └── ticketData.ts             # Ticketing CRUD
+│   │
+│   ├── pages/
+│   │   ├── Login.tsx             # Authentication
+│   │   ├── Signup.tsx            # Registration
+│   │   ├── Dashboard.tsx         # Project management
+│   │   ├── Editor.tsx            # Main design workspace
+│   │   └── Tickets.tsx           # Support ticketing
+│   │
+│   ├── hooks/
+│   │   └── AuthProvider.tsx      # Auth context & hooks
+│   │
+│   └── styles/
+│       ├── index.css             # Design system tokens
+│       ├── dashboard.css         # Dashboard styles
+│       ├── editor.css            # Editor workspace styles
+│       └── tickets.css           # Ticketing styles
+│
+└── supabase/
+    └── schema.sql                # Complete database schema
+```
+
+---
+
+## 👥 Team
+
+Built with ☕ and late nights by:
+
+| Contributor | Role |
+|------------|------|
+| **Ameer** | Core Developer |
+| **Muhammad Aashir Aslam** | Core Developer |
+| **Arsal Saeed** | Developer |
+
+---
+
+## 📝 Notes
+
+- **Guest mode** works fully offline with browser localStorage — no Supabase needed
+- **Cloud mode** requires Supabase for authentication, persistent storage, and export tracking
+- The `odt_*.html` files are early UI prototypes kept for design reference — the production app is in `src/`
+
+---
+
+<p align="center">
+  <sub>Built as a Semester Project for Software Design & Architecture (Spring 2026)</sub><br/>
+  <sub>⭐ Star this repo if NaqshaFlow helped you learn software architecture!</sub>
+</p>
